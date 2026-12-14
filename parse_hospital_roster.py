@@ -37,7 +37,8 @@ def parse_hospital_entries(pages_text: list[str]) -> list[dict]:
     # Note: PSYCH must come before PSY to avoid partial match
     # County can have spaces (e.g., BOX BUTTE, RED WILLOW, SCOTTS BLUFF)
     # City can have apostrophes (e.g., O' NEILL)
-    # HOSP-REH is alternate format for REH HOSP
+    # HOSP-REH is a rural emergency hospital; REH HOSP is a rehabilitation
+    # hospital. They are different kinds of hospital and are kept apart.
     town_pattern = re.compile(
         r'^([A-Z][A-Z\s\.\']+?)\s*\(([A-Z][A-Z\s]+?)\)\s*-\s*(\d{5})\s+'
         r'(HOSP-ACU|HOSP-CAH|HOSP-CHD|HOSP-LT|HOSP-REH|LTCH/LIC|PSYCH|PSY|REH HOSP)\s*'
@@ -63,10 +64,7 @@ def parse_hospital_entries(pages_text: list[str]) -> list[dict]:
         # Check for start of hospital entry
         town_match = town_pattern.match(line)
         if town_match:
-            # Normalize facility type (HOSP-REH -> REH HOSP)
             facility_type = town_match.group(4).strip()
-            if facility_type == 'HOSP-REH':
-                facility_type = 'REH HOSP'
 
             hospital = {
                 'city': town_match.group(1).strip(),
@@ -137,8 +135,9 @@ def parse_hospital_entries(pages_text: list[str]) -> list[dict]:
                     continue
 
                 # Facility name with license number
-                # License can be 6 digits or alphanumeric like H000119
-                name_license_match = re.match(r'^(.+?)\s+([A-Z]?\d{6})\s*$', line)
+                # License can be 6 digits, alphanumeric like H000119, or a
+                # rural emergency hospital license like REH0001
+                name_license_match = re.match(r'^(.+?)\s+([A-Z]?\d{6}|REH\d{4})\s*$', line)
                 if name_license_match and not hospital['facility_name']:
                     hospital['facility_name'] = name_license_match.group(1).strip()
                     hospital['license_no'] = name_license_match.group(2).strip()
@@ -146,35 +145,43 @@ def parse_hospital_entries(pages_text: list[str]) -> list[dict]:
                     continue
 
                 # Address with Medicare number and total beds
-                # Address followed by 6-digit number, then Total Lic Beds
+                # Address followed by an optional 6-digit Medicare number,
+                # then Total Lic Beds (some hospitals have no Medicare number)
                 addr_match = re.match(
-                    r'^(.+?)\s+(\d{6})\s+Total\s+Lic\s+Beds\s*-\s*(\d+)\s*$',
+                    r'^(.+?)(?:\s+(\d{6}))?\s+Total\s+Lic\s+Beds\s*-\s*(\d+)\s*$',
                     line
                 )
                 if addr_match and not hospital['address']:
                     hospital['address'] = addr_match.group(1).strip()
-                    hospital['medicare_no'] = addr_match.group(2).strip()
+                    hospital['medicare_no'] = (addr_match.group(2) or '').strip()
                     hospital['total_licensed_beds'] = addr_match.group(3).strip()
                     i += 1
                     continue
 
-                # Phone/FAX line with accreditation
+                # Phone/FAX line with accreditation (FAX may be NONE)
                 phone_match = re.match(
-                    r'^\((\d{3})\)\s*(\d{3})-(\d{4})\s+FAX:\((\d{3})\)\s*(\d{3})-(\d{4})\s*(.*?)$',
+                    r'^\((\d{3})\)\s*(\d{3})-(\d{4})\s+FAX:\s*'
+                    r'(?:\((\d{3})\)\s*(\d{3})-(\d{4})|NONE)\s*(.*?)$',
                     line
                 )
                 if phone_match:
                     hospital['phone'] = f"({phone_match.group(1)}) {phone_match.group(2)}-{phone_match.group(3)}"
-                    hospital['fax'] = f"({phone_match.group(4)}) {phone_match.group(5)}-{phone_match.group(6)}"
+                    if phone_match.group(4):
+                        hospital['fax'] = f"({phone_match.group(4)}) {phone_match.group(5)}-{phone_match.group(6)}"
                     accred = phone_match.group(7).strip()
                     if accred in ('TJC', 'AOA', 'CARF', 'DNV', 'NONE'):
                         hospital['accreditation'] = accred
                     i += 1
                     continue
 
-                # Branch/Extension line
+                # Branch/Extension lines: a hospital can list many, so keep
+                # them all, separated by " | "
                 if line.startswith("BRANCH/EXTENSION/OFFSITE:"):
-                    hospital['branch_extension'] = line.replace("BRANCH/EXTENSION/OFFSITE:", "").strip()
+                    branch = line.replace("BRANCH/EXTENSION/OFFSITE:", "").strip()
+                    if hospital['branch_extension']:
+                        hospital['branch_extension'] += ' | ' + branch
+                    else:
+                        hospital['branch_extension'] = branch
                     i += 1
                     continue
 

@@ -58,5 +58,8 @@ gh workflow run monthly_update.yml
 The parser handles several edge cases in the DHHS PDF format:
 - Multi-word county names (BOX BUTTE, RED WILLOW, SCOTTS BLUFF)
 - City names with apostrophes (O' NEILL)
-- Facility type variations (HOSP-REH normalized to REH HOSP)
+- HOSP-REH (rural emergency hospital, licenses like REH0001) is kept separate from REH HOSP (rehabilitation hospital)
+- Some hospitals have no Medicare number on the address line; total beds are still read
+- A hospital can list many BRANCH/EXTENSION/OFFSITE lines; all are kept, joined with " | "
+- FAX can be NONE
 - PSYCH vs PSY distinction (longer pattern matched first)

@@ -33,6 +33,7 @@ EXPECTED_FACILITY_COUNTS = {
     'PSY': 1,         # Psychiatric - Licensed Only
     'PSYCH': 2,       # Psychiatric Hospital (expected ~3)
     'REH HOSP': 1,    # Rehabilitation Hospital
+    'HOSP-REH': 1,    # Rural Emergency Hospital (expected ~2)
 }
 
 # Required fields that must be present for every hospital
@@ -195,13 +196,51 @@ class TestDataFormat:
 
     def test_license_number_format(self, hospitals):
         """Validate license number format where present."""
-        # License numbers are 6 characters, either digits or starting with H
-        license_pattern = re.compile(r'^[A-Z]?\d{6}$')
+        # License numbers are 6 digits, an H plus 6 digits, or REH plus 4 digits
+        license_pattern = re.compile(r'^(?:[A-Z]?\d{6}|REH\d{4})$')
         for h in hospitals:
             if h.get('license_no'):
                 assert license_pattern.match(h['license_no']), (
                     f"Invalid license format: {h['license_no']} for {h['city']}"
                 )
+
+
+class TestKnownGaps:
+    """Regression tests for entries the parser once got wrong."""
+
+    def test_every_hospital_has_name_and_license(self, hospitals):
+        """Rural emergency hospitals (REH0001 style licenses) keep their names."""
+        for h in hospitals:
+            assert h['facility_name'] and h['license_no'], (
+                f"Missing name or license for {h['city']} ({h['facility_type']})"
+            )
+
+    def test_rural_emergency_hospitals_kept_apart(self, hospitals):
+        """HOSP-REH (rural emergency) is not merged with REH HOSP (rehabilitation)."""
+        for h in hospitals:
+            if h['facility_type'] == 'HOSP-REH':
+                assert h['license_no'].startswith('REH'), (
+                    f"Rural emergency hospital without REH license: {h['facility_name']}"
+                )
+            if h['license_no'].startswith('REH'):
+                assert h['facility_type'] == 'HOSP-REH', (
+                    f"REH license on a {h['facility_type']}: {h['facility_name']}"
+                )
+
+    def test_every_hospital_has_total_beds(self, hospitals):
+        """Total beds are read even when a hospital has no Medicare number."""
+        for h in hospitals:
+            assert h['total_licensed_beds'], (
+                f"Missing total beds for {h['facility_name']} in {h['city']}"
+            )
+
+    def test_all_branches_kept(self, hospitals):
+        """Hospitals with several branch locations keep every one of them."""
+        most = max(
+            (len(h['branch_extension'].split(' | ')) for h in hospitals if h['branch_extension']),
+            default=0,
+        )
+        assert most > 1, "Every hospital lists at most one branch; branches are being dropped"
 
 
 class TestKnownHospitals:

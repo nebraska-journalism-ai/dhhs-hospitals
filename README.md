@@ -28,7 +28,7 @@ The `data/` folder contains CSV files with parsed hospital information, updated 
 | `medicare_medicaid_beds` | Dual-certified beds |
 | `total_licensed_beds` | Total licensed bed count |
 | `services` | Special services (e.g., SWING BEDS) |
-| `branch_extension` | Branch/extension locations |
+| `branch_extension` | Every branch, extension or offsite location, separated by ` \| ` |
 | `date_parsed` | Date the PDF was parsed |
 
 ### Facility Types
@@ -42,6 +42,7 @@ The `data/` folder contains CSV files with parsed hospital information, updated 
 | PSY | Psychiatric - Licensed Only |
 | PSYCH | Psychiatric Hospital |
 | REH HOSP | Rehabilitation Hospital |
+| HOSP-REH | Rural Emergency Hospital (license numbers like REH0001) |
 
 ## Automation
 

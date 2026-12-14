@@ -1,11 +1,12 @@
 {
-  "total_count": 101,
+  "total_count": 100,
   "facility_type_counts": {
-    "HOSP-CAH": 62,
+    "HOSP-CAH": 61,
     "HOSP-ACU": 27,
-    "HOSP-CHD": 3,
-    "REH HOSP": 2,
+    "HOSP-CHD": 2,
+    "HOSP-REH": 2,
     "PSYCH": 3,
+    "REH HOSP": 1,
     "HOSP-LT": 3,
     "PSY": 1
   },
@@ -128,15 +129,6 @@
       "total_licensed_beds": "52"
     },
     {
-      "city": "BOYS TOWN",
-      "county": "DOUGLAS",
-      "zip_code": "68010",
-      "facility_type": "HOSP-CHD",
-      "facility_name": "Boys Town National Research Hospital",
-      "license_no": "H000107",
-      "total_licensed_beds": ""
-    },
-    {
       "city": "BRIDGEPORT",
       "county": "MORRILL",
       "zip_code": "69336",
@@ -186,7 +178,7 @@
       "county": "DAWES",
       "zip_code": "69337",
       "facility_type": "HOSP-CAH",
-      "facility_name": "Chadron Community Hospital Corp dba Chadron Co",
+      "facility_name": "Chadron Community Hospital Corp dba Chadron Hos",
       "license_no": "H000117",
       "total_licensed_beds": "25"
     },
@@ -242,14 +234,14 @@
       "facility_type": "HOSP-ACU",
       "facility_name": "Methodist Women's Hospital",
       "license_no": "H000116",
-      "total_licensed_beds": ""
+      "total_licensed_beds": "153"
     },
     {
       "city": "FAIRBURY",
       "county": "JEFFERSON",
       "zip_code": "68352",
       "facility_type": "HOSP-CAH",
-      "facility_name": "Jefferson Community Health Center, Inc. dba Jeffers",
+      "facility_name": "Jefferson Community Health Center, Inc. dba Jefferso",
       "license_no": "440001",
       "total_licensed_beds": "17"
     },
@@ -284,9 +276,9 @@
       "city": "FRIEND",
       "county": "SALINE",
       "zip_code": "68359",
-      "facility_type": "REH HOSP",
-      "facility_name": "",
-      "license_no": "",
+      "facility_type": "HOSP-REH",
+      "facility_name": "Warren Memorial Hospital dba Friend Community He",
+      "license_no": "REH0001",
       "total_licensed_beds": "0"
     },
     {
@@ -422,7 +414,7 @@
       "facility_type": "PSYCH",
       "facility_name": "CHI Health Richard Young Behavioral Health",
       "license_no": "070002",
-      "total_licensed_beds": ""
+      "total_licensed_beds": "61"
     },
     {
       "city": "KIMBALL",
@@ -458,7 +450,7 @@
       "facility_type": "HOSP-ACU",
       "facility_name": "Bryan Medical Center",
       "license_no": "500003",
-      "total_licensed_beds": ""
+      "total_licensed_beds": "290"
     },
     {
       "city": "LINCOLN",
@@ -510,7 +502,7 @@
       "county": "LANCASTER",
       "zip_code": "68510",
       "facility_type": "HOSP-ACU",
-      "facility_name": "Saint Elizabeth Regional Medical Center dba CHI He",
+      "facility_name": "Saint Elizabeth Regional Medical Center dba CHI Hea",
       "license_no": "500007",
       "total_licensed_beds": "258"
     },
@@ -564,7 +556,7 @@
       "county": "MADISON",
       "zip_code": "68701",
       "facility_type": "HOSP-ACU",
-      "facility_name": "Faith Regional Health Services",
+      "facility_name": "Faith Regional Health Services dba Faith Health",
       "license_no": "520001",
       "total_licensed_beds": "131"
     },
@@ -575,7 +567,7 @@
       "facility_type": "PSY",
       "facility_name": "Norfolk Regional Center",
       "license_no": "520003",
-      "total_licensed_beds": ""
+      "total_licensed_beds": "150"
     },
     {
       "city": "NORTH PLATTE",
@@ -638,7 +630,7 @@
       "facility_type": "HOSP-CHD",
       "facility_name": "Children's Hospital & Medical Center dba Children's N",
       "license_no": "260005",
-      "total_licensed_beds": "231"
+      "total_licensed_beds": "279"
     },
     {
       "city": "OMAHA",
@@ -656,7 +648,7 @@
       "facility_type": "HOSP-ACU",
       "facility_name": "Lasting Hope Recovery Center",
       "license_no": "H000110",
-      "total_licensed_beds": ""
+      "total_licensed_beds": "64"
     },
     {
       "city": "OMAHA",
@@ -681,7 +673,7 @@
       "county": "DOUGLAS",
       "zip_code": "68144",
       "facility_type": "HOSP-ACU",
-      "facility_name": "Nebraska Orthopaedic Hospital dba OrthoNebraska",
+      "facility_name": "Nebraska Orthopaedic Hospital dba OrthoNebraska H",
       "license_no": "H000143",
       "total_licensed_beds": "24"
     },
@@ -743,9 +735,9 @@
       "city": "OSHKOSH",
       "county": "GARDEN",
       "zip_code": "69154",
-      "facility_type": "HOSP-CAH",
+      "facility_type": "HOSP-REH",
       "facility_name": "Garden County Hospital & Nursing Home dba Garden",
-      "license_no": "H000145",
+      "license_no": "REH0002",
       "total_licensed_beds": "10"
     },
     {
